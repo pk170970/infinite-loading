@@ -1,170 +1,346 @@
+// ===================================
+// GLOBAL RESET & BASE STYLES
+// ===================================
+
 * {
   margin: 0;
   padding: 0;
-  box-sizing: border-box;
+  box-sizing: border-box; // Ensures padding/border included in element width
 }
 
 body {
   font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  // Beautiful gradient background for modern look
   background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-  min-height: 100vh;
+  min-height: 100vh; // Full viewport height minimum
+  line-height: 1.6; // Better text readability
 }
+
+// ===================================
+// MAIN CONTAINER
+// ===================================
 
 .container {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 20px;
+  max-width: 1200px;        // Responsive max width
+  margin: 0 auto;           // Center horizontally
+  padding: 20px;            // Inner spacing
   
+  // Main heading styles
   h2 {
     text-align: center;
-    color: white;
+    color: black;
     margin-bottom: 30px;
     font-size: 2.5rem;
-    text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+    font-weight: 700;
+    // Text shadow for depth and readability on gradient background
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+    letter-spacing: -0.5px; // Tighter spacing for modern look
   }
 }
+
+// ===================================
+// PHOTO GALLERY GRID
+// ===================================
 
 .gallery {
+  // CSS Grid for responsive layout
   display: grid;
+  // Auto-fit creates responsive columns that adjust to screen size
+  // minmax(280px, 1fr) = minimum 280px, maximum equal fractions
   grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-  gap: 25px;
-  margin-bottom: 40px;
+  gap: 25px;              // Space between grid items
+  margin-bottom: 40px;    // Space before loading/end sections
 }
 
+// ===================================
+// INDIVIDUAL PHOTO CARDS
+// ===================================
+
 .photo-card {
-  position: relative;
-  border-radius: 16px;
-  overflow: hidden;
-  box-shadow: 0 8px 25px rgba(0,0,0,0.2);
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-  background: white;
+  position: relative;         // For absolute positioned overlay
+  border-radius: 16px;        // Modern rounded corners
+  overflow: hidden;           // Prevents image overflow during hover scale
+  // Layered shadow for depth
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+  // Smooth transitions for hover effects
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); // Custom easing
+  background: white;          // Fallback while image loads
   
+  // Hover effects for interactivity
   &:hover {
+    // Lift card up and scale slightly
     transform: translateY(-8px) scale(1.02);
-    box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+    // Stronger shadow when hovering
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
   }
   
+  // Image styling
   img {
-    width: 100%;
-    height: 220px;
-    object-fit: cover;
-    transition: transform 0.3s ease;
+    width: 100%;              // Full card width
+    height: 220px;            // Fixed height for consistent grid
+    object-fit: cover;        // Crop to fill without distortion
+    transition: transform 0.3s ease; // Smooth zoom on hover
+    display: block;           // Remove inline spacing
   }
   
+  // Image zoom effect on card hover
   &:hover img {
-    transform: scale(1.1);
+    transform: scale(1.1);    // 10% zoom creates parallax effect
   }
 }
+
+// ===================================
+// OVERLAY WITH PHOTO INFORMATION
+// ===================================
 
 .overlay {
   position: absolute;
   bottom: 0;
   left: 0;
   right: 0;
-  background: linear-gradient(transparent, rgba(0,0,0,0.8));
+  // Gradient overlay for text readability
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.8));
   color: white;
   padding: 20px;
+  // Initially hidden below card
   transform: translateY(20px);
+  // Smooth slide-up animation
   transition: transform 0.3s ease;
   
+  // Text styling within overlay
   h3 {
     margin: 0 0 5px 0;
     font-size: 1.2rem;
     font-weight: 600;
+    // Truncate long titles
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
   
   p {
     margin: 0 0 5px 0;
-    opacity: 0.9;
+    opacity: 0.9;             // Slightly transparent
     font-size: 0.9rem;
   }
   
   small {
-    opacity: 0.8;
+    opacity: 0.8;             // More transparent
     font-size: 0.8rem;
+    font-style: italic;       // Distinguish author text
   }
 }
 
+// Show overlay on card hover
 .photo-card:hover .overlay {
-  transform: translateY(0);
+  transform: translateY(0);   // Slide up into view
 }
+
+// ===================================
+// LOADING SPINNER & STATES
+// ===================================
 
 .loading {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 15px;
+  gap: 15px;                  // Space between spinner and text
   padding: 40px 20px;
   font-size: 1.2rem;
-  color: white;
-  text-shadow: 0 1px 2px rgba(0,0,0,0.3);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+  
+  // Loading text animation
+  animation: fade-pulse 2s ease-in-out infinite alternate;
 }
 
+// Animated loading spinner
 .spinner {
   width: 40px;
   height: 40px;
-  border: 4px solid rgba(255,255,255,0.3);
-  border-left: 4px solid white;
-  border-radius: 50%;
+  border: 4px solid rgba(255, 255, 255, 0.3); // Light border
+  border-left: 4px solid white;               // Accent border
+  border-radius: 50%;                         // Perfect circle
   animation: spin 1s linear infinite;
+  background:red;
+  color:black;
+  text-shadow: 0 5px 5px rgba(0, 0, 0, 0.317);         // Continuous rotation
 }
 
+// Spinner rotation keyframes
 @keyframes spin {
   0% { transform: rotate(0deg); }
   100% { transform: rotate(360deg); }
 }
 
+// Loading text pulse animation
+@keyframes fade-pulse {
+  0% { opacity: 0.7; }
+  100% { opacity: 1; }
+}
+
+// ===================================
+// END OF CONTENT MESSAGE
+// ===================================
+
 .end-message {
   text-align: center;
   padding: 40px 20px;
   font-size: 1.3rem;
-  color: white;
-  background: rgba(255,255,255,0.1);
+  color: rgb(0, 0, 0);
+  // Glassmorphism effect
+  background: rgba(255, 255, 255, 0.1);
   border-radius: 16px;
   margin: 20px 0;
+  // Modern blur effect (requires modern browser)
   backdrop-filter: blur(10px);
-  text-shadow: 0 1px 2px rgba(0,0,0,0.3);
+  -webkit-backdrop-filter: blur(10px); // Safari support
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+  // Subtle border for definition
+  border: 1px solid rgba(255, 255, 255, 0.2);
 }
+
+// ===================================
+// INTERSECTION OBSERVER TRIGGER
+// ===================================
 
 .trigger {
-  height: 20px;
-  margin: 20px 0;
+  height: 20px;               // Small invisible element
+  margin: 20px 0;             // Some spacing
+  // Invisible but functional
+  background: transparent;
+  
+  // Debug mode - uncomment to visualize trigger
+  // background: rgba(255, 0, 0, 0.3);
+  // border: 2px dashed red;
 }
 
-// Mobile Responsive
+// ===================================
+// RESPONSIVE DESIGN BREAKPOINTS
+// ===================================
+
+// Tablet styles (768px and below)
 @media (max-width: 768px) {
   .container {
-    padding: 15px;
+    padding: 15px;            // Reduced padding on smaller screens
     
     h2 {
-      font-size: 2rem;
-      margin-bottom: 20px;
+      font-size: 2rem;         // Smaller heading
+      margin-bottom: 20px;     // Less margin
     }
   }
   
   .gallery {
+    // Single column on small tablets/large phones
     grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-    gap: 15px;
+    gap: 15px;                // Smaller gap
   }
   
   .photo-card {
     img {
-      height: 180px;
+      height: 180px;          // Shorter images on mobile
+    }
+    
+    // Always show overlay on mobile (no hover state)
+    .overlay {
+      transform: translateY(0);
+      // Slightly smaller padding
+      padding: 15px;
     }
   }
   
-  .overlay {
-    padding: 15px;
-    transform: translateY(0); // Always show on mobile
+  .loading {
+    padding: 30px 15px;       // Less padding
+    font-size: 1.1rem;        // Smaller text
   }
 }
 
+// Mobile phone styles (480px and below)
 @media (max-width: 480px) {
-  .gallery {
-    grid-template-columns: 1fr;
+  .container {
+    padding: 10px;            // Minimal padding
+    
+    h2 {
+      font-size: 1.8rem;       // Even smaller heading
+      margin-bottom: 15px;
+    }
   }
   
-  .container h2 {
-    font-size: 1.8rem;
+  .gallery {
+    grid-template-columns: 1fr; // Single column always
+    gap: 12px;                // Tight spacing
+  }
+  
+  .photo-card {
+    border-radius: 12px;      // Slightly less rounded
+    
+    img {
+      height: 200px;          // Taller images on phones (better ratio)
+    }
+    
+    .overlay {
+      padding: 12px;          // Compact padding
+      
+      h3 {
+        font-size: 1.1rem;     // Smaller title
+      }
+      
+      p, small {
+        font-size: 0.85rem;    // Smaller text
+      }
+    }
+  }
+  
+  .end-message {
+    font-size: 1.1rem;        // Smaller end message
+    padding: 30px 15px;
+  }
+  
+  .spinner {
+    width: 35px;              // Smaller spinner
+    height: 35px;
+    border-width: 3px;        // Thinner border
+  }
+}
+
+// ===================================
+// ACCESSIBILITY & PERFORMANCE
+// ===================================
+
+// Reduce motion for users who prefer it
+@media (prefers-reduced-motion: reduce) {
+  .photo-card {
+    transition: none;         // Disable hover transitions
+  }
+  
+  .overlay {
+    transform: translateY(0); // Always show overlay
+    transition: none;
+  }
+  
+  .spinner {
+    animation: none;          // Disable spinner animation
+  }
+  
+  .loading {
+    animation: none;          // Disable pulse animation
+  }
+}
+
+// High contrast mode support
+@media (prefers-contrast: high) {
+  .photo-card {
+    border: 2px solid white;  // Better definition
+  }
+  
+  .overlay {
+    background: rgba(0, 0, 0, 0.9); // Stronger overlay
+  }
+}
+
+// Dark mode support (if system prefers dark)
+@media (prefers-color-scheme: dark) {
+  body {
+    // Darker gradient for dark mode
+    background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
   }
 }
